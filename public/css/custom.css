@@ -1,0 +1,67 @@
+/* File: public/css/custom.css */
+
+/* Kita gunakan variabel bawaan Bootstrap, jadi file ini bisa lebih simpel */
+body {
+    background-color: #f8f9fa; /* Warna abu-abu sangat terang dari Bootstrap */
+    font-family: 'Poppins', sans-serif;
+}
+
+.hero-section {
+    /* Ganti background solid dengan gambar + overlay */
+    background-image: 
+        linear-gradient(rgba(219, 173, 173, 0.9), rgba(202, 166, 166, 0.9)), /* Ini adalah lapisan overlay putih transparan */
+        url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=2070'); /* URL gambar rak buku */
+
+    background-size: cover;
+    background-position: center center;
+    padding-top: 4rem;      /* Tambah padding agar lebih seimbang */
+    padding-bottom: 4rem;   /* Tambah padding agar lebih seimbang */
+}
+
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+}
+
+.truncate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Styling untuk Tag Kategori */
+.category-tag {
+    display: inline-block;
+    padding: .35em .65em;
+    font-size: .75em;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: .375rem;
+}
+
+.category-tag.novel {
+    color: #b5651d; /* Coklat */
+    background-color: #b5651d20;
+}
+
+.category-tag.sejarah {
+    color: #d9534f; /* Merah */
+    background-color: #d9534f20;
+}
+
+.category-tag.pengembangan-diri {
+    color: #f0ad4e; /* Oranye */
+    background-color: #f0ad4e20;
+}
+
+.category-tag.teknologi {
+    color: #2a9d8f; /* Hijau Tosca */
+    background-color: #2a9d8f20;
+}
