@@ -84,7 +84,7 @@
 
     <footer class="py-4 mt-5 bg-white border-top">
         <div class="container text-center">
-            <p class="mb-0 text-secondary">&copy; {{ date('Y') }} Perpustakaan Digital SMKN 40 JAKARTA.</p>
+            <p class="mb-0 text-secondary">&copy; {{ date('Y') }} Perpustakaan Digital SMKN 40 JAKARTA BY GIELANG OMAR KHADAVI</p>
         </div>
     </footer>
 

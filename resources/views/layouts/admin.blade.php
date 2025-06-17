@@ -43,7 +43,7 @@
                 <div class="position-sticky pt-3">
                     <h5 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-2 mb-3">
                         <a href="{{ url('/') }}" class="text-decoration-none text-primary fw-bolder fs-5">
-                           <i class="bi bi-book-half"></i> PerpusSMK65
+                           <i class="bi bi-book-half"></i> PERPUS SMK40
                         </a>
                     </h5>
                     <ul class="nav flex-column">
@@ -66,6 +66,11 @@
                          <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
                                 <i class="bi bi-people"></i> Manajemen Pengguna
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}" href="{{ route('admin.bookings.index') }}">
+                                <i class="bi bi-bookmark-star-fill"></i> Manajemen Booking
                             </a>
                         </li>
                     </ul>

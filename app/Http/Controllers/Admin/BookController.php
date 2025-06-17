@@ -13,11 +13,10 @@ class BookController extends Controller
     /**
      * Fungsi privat untuk mendapatkan daftar kategori yang konsisten.
      */
-   private function getCategories()
-{
-    // Tambahkan 'Pengembangan Diri' di sini
-    return ['Novel', 'Sejarah', 'Teknologi', 'Keuangan', 'Buku Anak', 'Pengembangan Diri'];
-}
+    private function getCategories()
+    {
+        return ['Novel', 'Sejarah', 'Teknologi', 'Keuangan', 'Buku Anak', 'Pengembangan Diri'];
+    }
 
     /**
      * Menampilkan daftar semua buku.
@@ -42,7 +41,8 @@ class BookController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request, [
+        // [PERBAIKAN] Menggunakan $request->validate()
+        $validatedData = $request->validate([
             'title'     => 'required|string|min:3',
             'author'    => 'required|string|min:3',
             'publisher' => 'nullable|string',
@@ -52,20 +52,11 @@ class BookController extends Controller
             'image'     => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        $imagePath = null;
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('books', 'public');
+            $validatedData['image_path'] = $request->file('image')->store('books', 'public');
         }
 
-        Book::create([
-            'title'      => $request->title,
-            'author'     => $request->author,
-            'publisher'  => $request->publisher,
-            'year'       => $request->year,
-            'category'   => $request->category,
-            'sinopsis'   => $request->sinopsis,
-            'image_path' => $imagePath,
-        ]);
+        Book::create($validatedData);
 
         return redirect()->route('admin.books.index')->with('success', 'Buku baru berhasil ditambahkan!');
     }
@@ -82,9 +73,9 @@ class BookController extends Controller
     /**
      * Memperbarui data buku di database.
      */
-     public function update(Request $request, Book $book)
+    public function update(Request $request, Book $book)
     {
-        // 1. Validasi input menggunakan cara modern
+        // [PERBAIKAN] Menggunakan $request->validate()
         $validatedData = $request->validate([
             'title'     => 'required|string|min:3',
             'author'    => 'required|string|min:3',
@@ -92,21 +83,17 @@ class BookController extends Controller
             'year'      => 'nullable|integer|min:1000|max:'.date('Y'),
             'category'  => ['nullable', 'string', Rule::in($this->getCategories())],
             'sinopsis'  => 'nullable|string',
-            'status'    => 'required|in:Tersedia,Dipinjam',
+            'status'    => 'required|in:Tersedia,Dipinjam,Dipesan',
             'image'     => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        // 2. Cek dan proses gambar baru jika ada
         if ($request->hasFile('image')) {
-            // Hapus gambar lama dari storage
             if ($book->image_path) {
                 Storage::disk('public')->delete($book->image_path);
             }
-            // Simpan gambar baru dan tambahkan path-nya ke data
             $validatedData['image_path'] = $request->file('image')->store('books', 'public');
         }
 
-        // 3. Update record buku dengan data yang sudah tervalidasi
         $book->update($validatedData);
 
         return redirect()->route('admin.books.index')->with('success', 'Data buku berhasil diperbarui!');

@@ -53,7 +53,11 @@
                 @forelse ($books as $book)
                 <div class="col">
                     <div class="card shadow-sm h-100">
-                         <img src="{{ $book->image_path ? asset('storage/' . $book->image_path) : 'https://via.placeholder.com/400x500.png/6c757d/ffffff?text=No+Image' }}" class="card-img-top" alt="Sampul {{ $book->title }}" style="height: 350px; object-fit: cover;">
+                    <img src="{{ $book->image_path ? asset('storage/' . $book->image_path) : 'https://via.placeholder.com/400x500.png/6c757d/ffffff?text=No+Image' }}" 
+                    class="card-img-top bg-light" 
+                    alt="Sampul {{ $book->title }}" 
+                    style="height: 350px; object-fit: contain; padding: 10px;">
+
                         <div class="card-body d-flex flex-column">
                             @if($book->category)
                                 <p class="card-text small text-muted">{{ $book->category }}</p>

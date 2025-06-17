@@ -18,6 +18,12 @@ class BookLoan extends Model
         'status',
     ];
 
+     protected $casts = [
+        'borrowed_at' => 'datetime',
+        'returned_at' => 'datetime',
+        'due_date' => 'date',
+    ];
+
     // Relasi: Satu peminjaman dimiliki oleh satu User
     public function user(): BelongsTo
     {

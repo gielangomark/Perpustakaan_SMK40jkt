@@ -28,10 +28,10 @@
 </style>
 @endpush
 
-
 @section('content')
 <div class="container my-5">
     
+    {{-- Breadcrumb Navigasi --}}
     <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ url('/') }}">Beranda</a></li>
@@ -61,6 +61,7 @@
             <h1 class="display-5 fw-bolder">{{ $book->title }}</h1>
             <p class="fs-4 text-body-secondary">oleh: {{ $book->author }}</p>
 
+            {{-- Menampilkan rating bintang --}}
             <div class="d-flex align-items-center mb-4">
                 <div class="text-warning d-flex">
                     @for ($i = 1; $i <= 5; $i++)
@@ -79,11 +80,13 @@
                 <tbody>
                     @if($book->publisher)<tr><th style="width: 30%;">Penerbit</th><td>{{ $book->publisher }}</td></tr>@endif
                     @if($book->year)<tr><th>Tahun Terbit</th><td>{{ $book->year }}</td></tr>@endif
-                    <tr><th>Status</th><td>
-                        @if($book->status == 'Tersedia') <span class="badge text-bg-success fs-6">{{ $book->status }}</span>
-                        @else <span class="badge text-bg-secondary fs-6">{{ $book->status }}</span>
-                        @endif
-                    </td></tr>
+                    <tr><th>Status</th>
+                        <td>
+                            @if($book->status == 'Tersedia') <span class="badge text-bg-success fs-6">{{ $book->status }}</span>
+                            @else <span class="badge text-bg-secondary fs-6">{{ $book->status }}</span>
+                            @endif
+                        </td>
+                    </tr>
                 </tbody>
             </table>
 
@@ -98,7 +101,7 @@
             <div class="mt-4">
                 @if($book->status == 'Tersedia')
                     @auth
-                        <form action="{{ route('books.borrow', $book) }}" method="POST">@csrf<button type="submit" class="btn btn-primary btn-lg fw-bold"><i class="bi bi-hand-index-thumb"></i> Ajukan Pinjam Buku</button></form>
+                        <a href="{{ route('books.borrow.form', $book) }}" class="btn btn-primary btn-lg fw-bold"><i class="bi bi-hand-index-thumb"></i> Ajukan Pinjam Buku</a>
                     @else
                         <a href="{{ route('login') }}" class="btn btn-primary btn-lg fw-bold">Login untuk Meminjam</a>
                     @endguest
@@ -117,6 +120,7 @@
             </div>
         </div>
     </div>
+    {{-- AKHIR KONTEN UTAMA --}}
 
     <hr class="my-5">
 
@@ -152,7 +156,6 @@
                             <div class="mb-3">
                                 <label class="form-label fw-semibold">Rating Anda</label>
                                 <div class="star-rating">
-                                    {{-- [PERBAIKAN] Kode untuk rating bintang --}}
                                     <input type="radio" id="star5" name="rating" value="5" {{ (old('rating', $userReview->rating ?? 0) == 5) ? 'checked' : '' }} required/><label for="star5">★</label>
                                     <input type="radio" id="star4" name="rating" value="4" {{ (old('rating', $userReview->rating ?? 0) == 4) ? 'checked' : '' }}/><label for="star4">★</label>
                                     <input type="radio" id="star3" name="rating" value="3" {{ (old('rating', $userReview->rating ?? 0) == 3) ? 'checked' : '' }}/><label for="star3">★</label>

@@ -13,7 +13,7 @@ use App\Http\Controllers\BookLoanController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\UserPageController;
-use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,6 +75,7 @@ Route::middleware('auth')->group(function() {
 
     // Halaman khusus pengguna
     Route::get('/peminjaman-saya', [UserPageController::class, 'history'])->name('user.history');
+    Route::get('/books/{book}/borrow', [BookLoanController::class, 'create'])->name('books.borrow.form');
     
     // Aksi-aksi pengguna
     Route::post('/books/{book}/borrow', [BookLoanController::class, 'store'])->name('books.borrow');
@@ -85,8 +86,6 @@ Route::middleware('auth')->group(function() {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    
-    // [PERBAIKAN] Route foto profil dipindahkan ke dalam grup ini agar aman
     Route::post('/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo.update');
 });
 
@@ -97,7 +96,11 @@ Route::prefix('admin')->middleware(['auth', 'is_admin'])->name('admin.')->group(
     Route::resource('books', BookController::class);
     Route::get('/loans', [BookLoanController::class, 'index'])->name('loans.index');
     Route::patch('/loans/{loan}/return', [BookLoanController::class, 'returnBook'])->name('loans.return');
-    Route::resource('users', UserController::class)->only(['index', 'show']);
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->only(['index', 'show']);
+    Route::get('/bookings', [\App\Http\Controllers\Admin\BookingController::class, 'index'])->name('bookings.index');
+    Route::post('/bookings/{booking}/approve', [\App\Http\Controllers\Admin\BookingController::class, 'approve'])->name('bookings.approve');
+    Route::get('/bookings', [AdminBookingController::class, 'index'])->name('bookings.index');
+    Route::post('/bookings/{booking}/approve', [AdminBookingController::class, 'approve'])->name('bookings.approve');
 });
 
 
